@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy>=1.4
+asyncpg
+alembic
+pydantic
+aiosqlite
+pytest
+pytest-asyncio
+httpx
+aiosqlite

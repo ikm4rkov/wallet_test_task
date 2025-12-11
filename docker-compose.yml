@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:15
+    container_name: wallet_db
+    restart: always
+    environment:
+      POSTGRES_DB: wallets_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  wallet_api:
+    build: .
+    container_name: wallet_api
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/wallets_db
+    ports:
+      - "8000:8000"
+
+volumes:
+  db_data:
