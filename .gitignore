@@ -1,7 +1,10 @@
 *
 
+!alembic/**
 !alembic/
+!app/**
 !app/
+!tests/**
 !tests/
 !alembic.ini
 !docker-compose.yml
